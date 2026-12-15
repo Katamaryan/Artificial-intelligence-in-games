@@ -650,6 +650,7 @@ MonoBehaviour:
   m_Debug_CurrentVelocityColour: {r: 0, g: 1, b: 1, a: 1}
   m_Debug_SteeringColour: {r: 1, g: 0, b: 0, a: 1}
   m_PursuingEntity: {fileID: 2010988236}
+  m_PredictedPosition: {x: 0, y: 0}
 --- !u!114 &1320458885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -679,7 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_DeathExplosion: {fileID: 1027474493844679278, guid: d14446acf1c98a24a98e675774dc8887, type: 3}
-  m_MaxSpeed: 80
+  m_MaxSpeed: 10
   m_PerfectTurning: 1
   m_MaxTurnDegrees: 320
 --- !u!114 &1320458891

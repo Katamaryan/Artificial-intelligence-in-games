@@ -14,12 +14,15 @@ public static class Maths
     {
         //replace with correct formula 
         float magnitude = Magnitude(a);
-        if (magnitude < 0f) { return Vector2.zero; }
+        if (magnitude <= 0f) { return Vector2.zero; }
         return new Vector2(a.x / magnitude, a.y / magnitude);
     }
 
     public static float Dot(Vector2 lhs, Vector2 rhs)
     {
+        lhs = Normalise(lhs);
+        rhs = Normalise(rhs);
+
         //replace with correct formula 
         return ((lhs.x * rhs.x) + (lhs.y * rhs.y));
     }
