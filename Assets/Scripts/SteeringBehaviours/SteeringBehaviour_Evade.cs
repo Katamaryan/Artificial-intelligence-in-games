@@ -23,14 +23,14 @@ public class SteeringBehaviour_Evade : SteeringBehaviour
             float combinedSpeed = Maths.Magnitude(m_Manager.m_Entity.m_Velocity) + Maths.Magnitude(m_EvadingEntity.m_Velocity);
             if (combinedSpeed > 0.0f)
             {
-                Vector2 distance = (Vector2)transform.position - (Vector2)m_EvadingEntity.transform.position;
+                Vector2 distance = (Vector2)m_EvadingEntity.transform.position - (Vector2)transform.position ;
                 if (Maths.Magnitude(distance) < m_EvadeRadius)
                 { 
                     float predictionTime = Maths.Magnitude(distance) / combinedSpeed;
                     m_EvadePosition = (Vector2)m_EvadingEntity.transform.position + m_EvadingEntity.m_Velocity * predictionTime;
 
-                    m_DesiredVelocity = Maths.Normalise(m_EvadePosition) * m_Manager.m_Entity.m_MaxSpeed;
-
+                    m_DesiredVelocity = (Vector2)transform.position - m_EvadePosition;
+                    m_DesiredVelocity = Maths.Normalise(m_DesiredVelocity) * m_Manager.m_Entity.m_MaxSpeed;
                     m_Steering = m_DesiredVelocity - m_Manager.m_Entity.m_Velocity;
                     return m_Steering * Mathf.Lerp(m_Weight, 0, Mathf.Min(Maths.Magnitude(distance), m_EvadeRadius) / m_EvadeRadius);
                 }
@@ -51,6 +51,8 @@ public class SteeringBehaviour_Evade : SteeringBehaviour
                 Gizmos.color = m_Debug_RadiusColour;
                 Gizmos.DrawWireSphere(transform.position, m_EvadeRadius);
 
+                Gizmos.color = Color.purple;
+                Gizmos.DrawLine(transform.position, m_EvadePosition);
 
                 base.OnDrawGizmosSelected();
             }

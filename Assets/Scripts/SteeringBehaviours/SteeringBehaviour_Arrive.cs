@@ -7,7 +7,8 @@ public class SteeringBehaviour_Arrive : SteeringBehaviour
     [Header("Arrive Properties")]
     [Header("Settings")]
     public Vector2 m_TargetPosition;
-    public float m_SlowingRadius; 
+    public float m_SlowingRadius;
+    [SerializeField] private float m_deceleration;
 
     [Space(10)]
 
@@ -20,8 +21,19 @@ public class SteeringBehaviour_Arrive : SteeringBehaviour
 
     public override Vector2 CalculateForce()
     {
-        //delete me
-        return Vector2.zero;
+        m_DesiredVelocity = m_TargetPosition - (Vector2)transform.position;
+        if (Maths.Magnitude(m_DesiredVelocity) < m_SlowingRadius)
+        {
+            float ArriveSpeed = Mathf.Clamp(Maths.Magnitude(m_DesiredVelocity) * m_deceleration, m_Manager.m_Entity.m_MaxSpeed / 10, m_Manager.m_Entity.m_MaxSpeed);
+
+            m_DesiredVelocity = Maths.Normalise(m_DesiredVelocity) * ArriveSpeed ;
+
+
+        }
+        else
+            m_DesiredVelocity = Maths.Normalise(m_DesiredVelocity) * m_Manager.m_Entity.m_MaxSpeed;
+        m_Steering = m_DesiredVelocity - m_Manager.m_Entity.m_Velocity;
+        return m_Steering * m_Weight;
     }
 
     protected override void OnDrawGizmosSelected()

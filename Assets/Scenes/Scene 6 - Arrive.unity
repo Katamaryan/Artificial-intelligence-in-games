@@ -582,6 +582,7 @@ MonoBehaviour:
   m_Debug_SteeringColour: {r: 1, g: 0, b: 0, a: 1}
   m_TargetPosition: {x: 0, y: 0}
   m_SlowingRadius: 2
+  m_deceleration: 0.2
   m_Debug_RadiusColour: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   m_Debug_TargetColour: {r: 0, g: 1, b: 1, a: 1}
 --- !u!114 &945696845
